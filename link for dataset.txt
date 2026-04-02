@@ -1,0 +1,61 @@
+https://www.kaggle.com/datasets/bitricks/superstore-dataset
+https://www.youtube.com/watch?v=5se3nFK_dFo&t=1682s
+
+
+Date Table = 
+ADDCOLUMNS(
+    CALENDAR( MIN( Orders[Order Date]), MAX( Orders[Order Date])),
+    "Start of month", EOMONTH( [Date], -1) +1)
+
+
+1. Sales = SUM( Orders[Sales]) 
+
+2. Profit = SUM( Orders[Profit])
+
+3. % Returned Orders = 
+VAR _total_orders = DISTINCTCOUNT( Orders[Order ID])
+VAR _returned_orders = DISTINCTCOUNT( Returns[Order ID])
+VAR _perc = 
+DIVIDE(
+    _returned_orders,
+    _total_orders
+)
+RETURN
+_perc
+
+4. Sales PY = 
+CALCULATE(
+    [Sales], 
+    SAMEPERIODLASTYEAR( 'Date Table'[Date])
+)
+
+5. Profit PY = 
+CALCULATE(
+    [Profit], 
+    SAMEPERIODLASTYEAR( 'Date Table'[Date])
+)
+
+6. % Returned Orders  PY = 
+CALCULATE(
+    [% Returned Orders], 
+    SAMEPERIODLASTYEAR( 'Date Table'[Date])
+)
+
+7. vs PY - Sales = 
+DIVIDE(
+    [Sales] - [Sales PY],
+    [Sales PY]
+)
+
+8. vs PY - Profit = 
+DIVIDE(
+    [Profit] - [Profit PY],
+    [Profit PY]
+)
+
+9. vs PY - % returned orders = 
+DIVIDE(
+    [Sales] - [Sales PY],
+    [Sales PY]
+)
+
